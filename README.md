@@ -56,6 +56,8 @@ Downloaded from UCI (original files):
 - **Scikit-learn** (ML models, preprocessing, metrics)
 - **Matplotlib / Seaborn** (visualization)
 - **Joblib** (saving/loading trained models)
+- **Flask** (local web dashboard for virtual real-time demo)
+- **Paho-MQTT** (MQTT publisher/subscriber real-time simulation)
 - **Git / GitHub** (version control and hosting)
 
 ## Project Architecture
@@ -79,7 +81,10 @@ SENSOR - ML/
 │   ├── evaluate.py                  # Evaluate metrics and confusion matrices
 │   ├── performance.py               # Measure training/prediction timing
 │   ├── visualize.py                 # Generate charts
-│   └── predict.py                   # Predict occupancy for new readings
+│   ├── predict.py                   # Predict occupancy for new readings
+│   ├── app.py                       # Flask virtual real-time dashboard (Option 2)
+│   ├── mqtt_sensor_publisher.py     # Virtual MQTT sensor publisher (Option 3A)
+│   └── mqtt_occupancy_subscriber.py # MQTT subscriber + ML predictor (Option 3A)
 │
 ├── models/                          # Saved trained pipelines/models
 │   ├── logistic_regression.joblib
@@ -230,6 +235,34 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe src/predict.py --temperature 23.18 --humidity 27.27 --light 426.0 --co2 721.25
 ```
+
+## Virtual Real-Time Demo (No Physical Sensors)
+
+### Option 2: Local web dashboard (Flask)
+Run the dashboard:
+```powershell
+.\.venv\Scripts\python.exe src/app.py
+```
+Then open in browser:
+```text
+http://127.0.0.1:5000
+```
+You can move sliders (Temperature, Humidity, Light, CO2) to simulate sensor values and see live occupancy predictions.
+
+### Option 3A: Real MQTT simulation (Publisher + Subscriber)
+This simulates an IoT setup using MQTT.
+
+**Terminal 1 (subscriber / ML predictor):**
+```powershell
+.\.venv\Scripts\python.exe src/mqtt_occupancy_subscriber.py
+```
+
+**Terminal 2 (virtual sensor publisher):**
+```powershell
+.\.venv\Scripts\python.exe src/mqtt_sensor_publisher.py
+```
+
+The publisher sends simulated sensor readings to an MQTT topic, and the subscriber receives them and predicts occupancy in real time using the saved model. Default broker: `test.mosquitto.org:1883`.
 
 ## Sample Prediction (Actual Output)
 Command:
