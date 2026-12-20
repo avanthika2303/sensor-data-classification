@@ -1,0 +1,6 @@
+{
+  "best_model": "Logistic Regression",
+  "reason": "Tied best accuracy/F1 with Random Forest, highest recall, and much lower prediction latency; simpler model.",
+  "saved_as": "models/best_model.joblib",
+  "source_model": "models/logistic_regression.joblib"
+}
